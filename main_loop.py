@@ -1,12 +1,13 @@
 import os
 import time
+
 t = 5
 
 def main():
     print("==================================================")
-    print("   🚀 智慧圖書館座位監控系統 - 全自動排程已啟動   ")
+    print("   智慧圖書館座位監控系統 - 已啟動   ")
     print("==================================================")
-    print(f"提示：系統將每 {t} 秒自動輪詢一次。按下 Ctrl+C 可安全中斷\n")
+    print(f"提示：系統將每 {t} 秒自動輪詢一次。按下 Ctrl+C 可中斷\n")
     
     loop_count = 1
     
@@ -14,7 +15,7 @@ def main():
         while True:
             print(f"\n─────────────────── [第 {loop_count} 次感測] ───────────────────")
             
-            # 讓系統去呼叫你的「拍照 + AI」流程
+            # 讓系統去呼叫「拍照 + AI」流程
             exit_code = os.system("python3 take_photo.py")
             
             if exit_code != 0:
