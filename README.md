@@ -19,8 +19,6 @@
 
 ## AWS 裝置憑證安全
 
-曾公開的裝置私鑰及憑證已從儲存庫與 Git 歷史移除；刪除 Git 檔案不會使 AWS 憑證失效，舊憑證仍須由 AWS 帳號管理者停用或撤銷，且不可再次使用。
-
 執行前，請在自己的 AWS IoT Core 環境產生全新的裝置憑證與私鑰，僅存放於樹莓派本機，檔名分別為 `device.pem.crt` 與 `private.pem.key`。請將裝置權限限制於必要的 Client ID、操作及 MQTT Topic，並將程式中的 `ENDPOINT` 改為自己的端點。`Amazon-root-CA-1.pem` 為公開根憑證，可保留在儲存庫。
 
 `.gitignore` 已排除裝置認證資料及本機環境設定，請勿強制加入這些檔案。若本機已有清理前的 Git 副本，請另外保管必要的本機檔案後，重新 clone 儲存庫，避免將舊歷史推回 GitHub。
