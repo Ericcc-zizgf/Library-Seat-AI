@@ -1,0 +1,10 @@
+# Device credentials must remain local.
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Local environment settings.
+.env
+.env.*
+!.env.example
