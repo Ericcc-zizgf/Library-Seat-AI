@@ -12,6 +12,7 @@ import json
 
 from awscrt import mqtt
 from awsiot import mqtt_connection_builder
+
 ENDPOINT = "a3j57ftnswweby-ats.iot.us-east-1.amazonaws.com"
 CLIENT_ID = "MyIotThing"
 TOPIC = "seat_status"
@@ -50,7 +51,7 @@ def main():
     device = torch.device("cpu")
     print("正在載入 MobileNetV3 AI 模型...")
     
-    # 載入模型（關閉安全性檢查）
+    # 載入模型
     model = torch.load("mobilenetv3_library_seat.pt", map_location=device, weights_only=False)
     model.eval()
 
@@ -91,7 +92,7 @@ def main():
         connect_future.result() # 等待連線成功
         current_time_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-        # 封裝成極輕量的 JSON 格式 (完美呼應你的 Figure 4 架構)
+        # 封裝成 JSON 格式
         payload = {
             "seat_id": "Seat-005",
             "status": current_status,
